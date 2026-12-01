@@ -40,15 +40,15 @@
    }
   },
   "12": {
-   "captain": null,
-   "coach": null,
-   "field_size": null,
+   "captain": "Pavlidis",
+   "coach": "Marco Silva",
+   "field_size": 40720,
    "followed": true,
    "holiday": false,
-   "note": "Jornada 12, a «7.ª ronda» do site. A troca da página de 27/11, já com o boletim desse dia: +1 ponto até ao fim da época, pequena mas positiva, e a transferência não acumula.",
-   "our_points": null,
-   "our_rank": null,
-   "recorded_at": "2026-11-27T13:27:31.588641+00:00",
+   "note": "Jornada 12, a «7.ª ronda» do site. A troca aconselhada foi feita tal e qual a 27/11, já com o boletim desse dia: saiu o Altimira (Sporting, 3.00M), entrou o Pablo Rosario (FC Porto, 2.75M), plantel a 38.35M com 1.65M de folga. A página dava-lhe +1 ponto até ao fim da época; nesta ronda o Rosario fez 4 e o Altimira 3. A folha entregue foi a aconselhada, lida de volta da página antes do fecho: 3-5-2, capitão Pavlidis (9, dezoito com a braçadeira), treinador Marco Silva (8, projetado 4.77). Os onze jogaram todos e não houve substituição automática — o lugar de médio no banco estava morto (Xeka castigado, Liziero e Filipe Soares lesionados) e não fez falta. 69 pontos, a segunda melhor ronda da época, 5326.º de 40 720 na ronda; 398 no total, e no nacional de 8017.º para 5709.º. O chip da Tabela Final desta semana foi o Rio Ave do 16.º para o 18.º; o da jornada 11 perdeu-se.",
+   "our_points": 69,
+   "our_rank": 5326,
+   "recorded_at": "2026-12-01T20:23:41.235097+00:00",
    "suggested": {
     "in": "Pablo Rosario",
     "out": "Altimira"

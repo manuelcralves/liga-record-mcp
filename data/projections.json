@@ -4951,7 +4951,8 @@
           "opponent": "Famalicão",
           "at_home": true,
           "projected_rate": 4.77,
-          "actual": null
+          "actual": 8,
+          "error": 3.23
         }
       },
       "players": {
@@ -4972,7 +4973,8 @@
           "attacking_multiplier": 0.653,
           "projected": 2.53,
           "points_before": 26,
-          "actual": null
+          "actual": 7,
+          "error": 4.47
         },
         "43256": {
           "name": "João Afonso",
@@ -4991,7 +4993,8 @@
           "attacking_multiplier": 0.653,
           "projected": -0.86,
           "points_before": -4,
-          "actual": null
+          "actual": -1,
+          "error": -0.14
         },
         "43029": {
           "name": "Carevic",
@@ -5010,7 +5013,8 @@
           "attacking_multiplier": 0.562,
           "projected": 1.48,
           "points_before": 5,
-          "actual": null
+          "actual": -6,
+          "error": -7.48
         },
         "43299": {
           "name": "Bednarek",
@@ -5029,7 +5033,8 @@
           "attacking_multiplier": 0.653,
           "projected": 3.25,
           "points_before": 20,
-          "actual": null
+          "actual": 5,
+          "error": 1.75
         },
         "43047": {
           "name": "Elimbi",
@@ -5048,7 +5053,8 @@
           "attacking_multiplier": 1.409,
           "projected": -0.26,
           "points_before": 18,
-          "actual": null
+          "actual": -1,
+          "error": -0.74
         },
         "41670": {
           "name": "Zaidu",
@@ -5067,7 +5073,8 @@
           "attacking_multiplier": 0.653,
           "projected": 2.44,
           "points_before": 7,
-          "actual": null
+          "actual": 5,
+          "error": 2.56
         },
         "43039": {
           "name": "Léo Realpe",
@@ -5086,7 +5093,8 @@
           "attacking_multiplier": 0.562,
           "projected": 0.62,
           "points_before": 9,
-          "actual": null
+          "actual": -1,
+          "error": -1.62
         },
         "43510": {
           "name": "Finn van Breemen",
@@ -5105,7 +5113,8 @@
           "attacking_multiplier": 0.562,
           "projected": 1.92,
           "points_before": 14,
-          "actual": null
+          "actual": -2,
+          "error": -3.92
         },
         "43426": {
           "name": "Javi Sánchez",
@@ -5124,7 +5133,8 @@
           "attacking_multiplier": 1.447,
           "projected": 2.99,
           "points_before": 16,
-          "actual": null
+          "actual": 4,
+          "error": 1.01
         },
         "42544": {
           "name": "Weverson",
@@ -5143,7 +5153,8 @@
           "attacking_multiplier": 1.409,
           "projected": 1.05,
           "points_before": 12,
-          "actual": null
+          "actual": 3,
+          "error": 1.95
         },
         "26027": {
           "name": "André Geraldes",
@@ -5162,7 +5173,8 @@
           "attacking_multiplier": 0.845,
           "projected": 1.28,
           "points_before": -2,
-          "actual": null
+          "actual": 2,
+          "error": 0.72
         },
         "43354": {
           "name": "Pablo Rosario",
@@ -5181,7 +5193,8 @@
           "attacking_multiplier": 0.653,
           "projected": 2.84,
           "points_before": 25,
-          "actual": null
+          "actual": 4,
+          "error": 1.16
         },
         "33728": {
           "name": "Samu",
@@ -5200,7 +5213,8 @@
           "attacking_multiplier": 1.358,
           "projected": 4.39,
           "points_before": 16,
-          "actual": null
+          "actual": 3,
+          "error": -1.39
         },
         "43369": {
           "name": "Espen Van Ee",
@@ -5219,7 +5233,8 @@
           "attacking_multiplier": 1.447,
           "projected": 3.95,
           "points_before": 19,
-          "actual": null
+          "actual": 3,
+          "error": -0.95
         },
         "42835": {
           "name": "Fukui",
@@ -5238,7 +5253,8 @@
           "attacking_multiplier": 1.447,
           "projected": 3.96,
           "points_before": 17,
-          "actual": null
+          "actual": 3,
+          "error": -0.96
         },
         "43304": {
           "name": "Liziero",
@@ -5257,8 +5273,9 @@
           "attacking_multiplier": 0.91,
           "projected": -1.0,
           "points_before": 14,
-          "actual": null,
-          "unavailable": "lesionado a 27/11"
+          "actual": -1,
+          "unavailable": "lesionado a 27/11",
+          "error": 0.0
         },
         "42937": {
           "name": "Santi García",
@@ -5277,7 +5294,8 @@
           "attacking_multiplier": 1.409,
           "projected": 3.76,
           "points_before": 13,
-          "actual": null
+          "actual": 8,
+          "error": 4.24
         },
         "31229": {
           "name": "Xeka",
@@ -5296,8 +5314,9 @@
           "attacking_multiplier": 0.901,
           "projected": -1.0,
           "points_before": 3,
-          "actual": null,
-          "unavailable": "castigado a 27/11"
+          "actual": -1,
+          "unavailable": "castigado a 27/11",
+          "error": 0.0
         },
         "41718": {
           "name": "Filipe Soares",
@@ -5316,8 +5335,9 @@
           "attacking_multiplier": 0.91,
           "projected": -1.0,
           "points_before": 12,
-          "actual": null,
-          "unavailable": "lesionado a 27/11"
+          "actual": -1,
+          "unavailable": "lesionado a 27/11",
+          "error": 0.0
         },
         "43298": {
           "name": "Luis Suárez",
@@ -5336,7 +5356,8 @@
           "attacking_multiplier": 0.55,
           "projected": 3.76,
           "points_before": 19,
-          "actual": null
+          "actual": 1,
+          "error": -2.76
         },
         "42896": {
           "name": "Pavlidis",
@@ -5355,7 +5376,8 @@
           "attacking_multiplier": 0.871,
           "projected": 4.61,
           "points_before": 37,
-          "actual": null
+          "actual": 9,
+          "error": 4.39
         },
         "42749": {
           "name": "Óscar Aranda",
@@ -5374,7 +5396,8 @@
           "attacking_multiplier": 0.562,
           "projected": 2.47,
           "points_before": 8,
-          "actual": null
+          "actual": 1,
+          "error": -1.47
         },
         "26072": {
           "name": "Gonçalo Paciência",
@@ -5393,7 +5416,8 @@
           "attacking_multiplier": 1.06,
           "projected": 1.74,
           "points_before": 23,
-          "actual": null
+          "actual": 2,
+          "error": 0.26
         }
       },
       "coach": {
@@ -5406,6 +5430,541 @@
         "opponent": "Famalicão",
         "at_home": true,
         "projected_rate": 4.77,
+        "actual": 8,
+        "error": 3.23
+      },
+      "settled_at": "2026-12-01T20:22:04.489647+00:00",
+      "fully_settled": true
+    },
+    "13": {
+      "recorded_at": "2026-12-01T20:26:01.264361+00:00",
+      "estimator": "valuation+fixture+recency",
+      "evidence": {
+        "archive_players": 287,
+        "email_rounds": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "estimated_rounds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "squad_value": 38350000,
+      "filed": {
+        "starters": [
+          "38800",
+          "43299",
+          "43426",
+          "41670",
+          "33728",
+          "42835",
+          "43369",
+          "42937",
+          "43354",
+          "42896",
+          "43298"
+        ],
+        "bench": [
+          "43029",
+          "43510",
+          "31229",
+          "42749"
+        ],
+        "captain": "42896"
+      },
+      "advised": {
+        "starters": [
+          "38800",
+          "43299",
+          "41670",
+          "43510",
+          "42937",
+          "43354",
+          "33728",
+          "42835",
+          "43298",
+          "42896",
+          "42749"
+        ],
+        "bench": [
+          "43029",
+          "43426",
+          "43369",
+          "26072"
+        ],
+        "captain": "43298",
+        "formation": "3-4-3",
+        "coach": {
+          "id": "206",
+          "name": "Paulo Fonseca",
+          "club": "Sporting",
+          "points_before": null,
+          "metodo": "jogo",
+          "alem_do_resultado": 3.72,
+          "opponent": "Marítimo",
+          "at_home": true,
+          "projected_rate": 5.51,
+          "actual": null
+        }
+      },
+      "players": {
+        "38800": {
+          "name": "Diogo Costa",
+          "position": "GK",
+          "club": "FC Porto",
+          "value": 5500000,
+          "opponent": "Santa Clara",
+          "at_home": false,
+          "kickoff": "05 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 3.22,
+          "returns": 3.3,
+          "playing": 0.982,
+          "appearances": 77,
+          "defensive_multiplier": 1.16,
+          "attacking_multiplier": 0.774,
+          "projected": 3.47,
+          "points_before": 26,
+          "actual": null
+        },
+        "43256": {
+          "name": "João Afonso",
+          "position": "GK",
+          "club": "FC Porto",
+          "value": 750000,
+          "opponent": "Santa Clara",
+          "at_home": false,
+          "kickoff": "05 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": -0.84,
+          "returns": 3.64,
+          "playing": 0.035,
+          "appearances": 0,
+          "defensive_multiplier": 1.16,
+          "attacking_multiplier": 0.774,
+          "projected": -0.83,
+          "points_before": -4,
+          "actual": null
+        },
+        "43029": {
+          "name": "Carevic",
+          "position": "GK",
+          "club": "Famalicão",
+          "value": 1500000,
+          "opponent": "Académico Viseu",
+          "at_home": true,
+          "kickoff": "06 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": 1.69,
+          "returns": 1.84,
+          "playing": 0.947,
+          "appearances": 64,
+          "defensive_multiplier": 1.094,
+          "attacking_multiplier": 1.1,
+          "projected": 1.74,
+          "points_before": 5,
+          "actual": null
+        },
+        "43299": {
+          "name": "Bednarek",
+          "position": "DEF",
+          "club": "FC Porto",
+          "value": 4500000,
+          "opponent": "Santa Clara",
+          "at_home": false,
+          "kickoff": "05 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 4.19,
+          "returns": 4.32,
+          "playing": 0.977,
+          "appearances": 44,
+          "defensive_multiplier": 1.16,
+          "attacking_multiplier": 0.774,
+          "projected": 4.42,
+          "points_before": 20,
+          "actual": null
+        },
+        "43047": {
+          "name": "Elimbi",
+          "position": "DEF",
+          "club": "Gil Vicente",
+          "value": 750000,
+          "opponent": "E. Amadora",
+          "at_home": false,
+          "kickoff": "06 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": -0.29,
+          "returns": 2.39,
+          "playing": 0.21,
+          "appearances": 47,
+          "defensive_multiplier": 1.419,
+          "attacking_multiplier": 1.123,
+          "projected": -0.21,
+          "points_before": 18,
+          "actual": null
+        },
+        "41670": {
+          "name": "Zaidu",
+          "position": "DEF",
+          "club": "FC Porto",
+          "value": 1300000,
+          "opponent": "Santa Clara",
+          "at_home": false,
+          "kickoff": "05 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 3.2,
+          "returns": 4.08,
+          "playing": 0.826,
+          "appearances": 28,
+          "defensive_multiplier": 1.16,
+          "attacking_multiplier": 0.774,
+          "projected": 3.38,
+          "points_before": 7,
+          "actual": null
+        },
+        "43039": {
+          "name": "Léo Realpe",
+          "position": "DEF",
+          "club": "Famalicão",
+          "value": 550000,
+          "opponent": "Académico Viseu",
+          "at_home": true,
+          "kickoff": "06 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": -0.33,
+          "returns": 2.68,
+          "playing": 0.181,
+          "appearances": 37,
+          "defensive_multiplier": 1.094,
+          "attacking_multiplier": 1.1,
+          "projected": -0.31,
+          "points_before": 9,
+          "actual": null
+        },
+        "43510": {
+          "name": "Finn van Breemen",
+          "position": "DEF",
+          "club": "Famalicão",
+          "value": 500000,
+          "opponent": "Académico Viseu",
+          "at_home": true,
+          "kickoff": "06 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": 2.27,
+          "returns": 2.54,
+          "playing": 0.924,
+          "appearances": 10,
+          "defensive_multiplier": 1.094,
+          "attacking_multiplier": 1.1,
+          "projected": 2.36,
+          "points_before": 14,
+          "actual": null
+        },
+        "43426": {
+          "name": "Javi Sánchez",
+          "position": "DEF",
+          "club": "Arouca",
+          "value": 500000,
+          "opponent": "Sp. Braga",
+          "at_home": false,
+          "kickoff": "05 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": 2.46,
+          "returns": 2.63,
+          "playing": 0.954,
+          "appearances": 26,
+          "defensive_multiplier": 0.55,
+          "attacking_multiplier": 0.699,
+          "projected": 1.96,
+          "points_before": 16,
+          "actual": null
+        },
+        "42544": {
+          "name": "Weverson",
+          "position": "DEF",
+          "club": "Gil Vicente",
+          "value": 500000,
+          "opponent": "E. Amadora",
+          "at_home": false,
+          "kickoff": "06 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": 1.01,
+          "returns": 2.65,
+          "playing": 0.551,
+          "appearances": 33,
+          "defensive_multiplier": 1.419,
+          "attacking_multiplier": 1.123,
+          "projected": 1.24,
+          "points_before": 12,
+          "actual": null
+        },
+        "26027": {
+          "name": "André Geraldes",
+          "position": "DEF",
+          "club": "Casa Pia",
+          "value": 500000,
+          "opponent": "Rio Ave",
+          "at_home": false,
+          "kickoff": "06 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": 1.36,
+          "returns": 1.54,
+          "playing": 0.926,
+          "appearances": 63,
+          "defensive_multiplier": 1.232,
+          "attacking_multiplier": 1.197,
+          "projected": 1.43,
+          "points_before": -2,
+          "actual": null
+        },
+        "43354": {
+          "name": "Pablo Rosario",
+          "position": "MID",
+          "club": "FC Porto",
+          "value": 2750000,
+          "opponent": "Santa Clara",
+          "at_home": false,
+          "kickoff": "05 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 3.62,
+          "returns": 4.0,
+          "playing": 0.925,
+          "appearances": 34,
+          "defensive_multiplier": 1.16,
+          "attacking_multiplier": 0.774,
+          "projected": 3.55,
+          "points_before": 25,
+          "actual": null
+        },
+        "33728": {
+          "name": "Samu",
+          "position": "MID",
+          "club": "V. Guimarães",
+          "value": 1000000,
+          "opponent": "Estoril",
+          "at_home": false,
+          "kickoff": "06 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 3.52,
+          "returns": 3.55,
+          "playing": 0.994,
+          "appearances": 72,
+          "defensive_multiplier": 0.787,
+          "attacking_multiplier": 1.166,
+          "projected": 3.48,
+          "points_before": 16,
+          "actual": null
+        },
+        "43369": {
+          "name": "Espen Van Ee",
+          "position": "MID",
+          "club": "Arouca",
+          "value": 500000,
+          "opponent": "Sp. Braga",
+          "at_home": false,
+          "kickoff": "05 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": 3.17,
+          "returns": 3.34,
+          "playing": 0.96,
+          "appearances": 38,
+          "defensive_multiplier": 0.55,
+          "attacking_multiplier": 0.699,
+          "projected": 2.54,
+          "points_before": 19,
+          "actual": null
+        },
+        "42835": {
+          "name": "Fukui",
+          "position": "MID",
+          "club": "Arouca",
+          "value": 750000,
+          "opponent": "Sp. Braga",
+          "at_home": false,
+          "kickoff": "05 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": 3.18,
+          "returns": 3.29,
+          "playing": 0.974,
+          "appearances": 75,
+          "defensive_multiplier": 0.55,
+          "attacking_multiplier": 0.699,
+          "projected": 2.55,
+          "points_before": 17,
+          "actual": null
+        },
+        "43304": {
+          "name": "Liziero",
+          "position": "MID",
+          "club": "Nacional",
+          "value": 500000,
+          "opponent": "Benfica",
+          "at_home": true,
+          "kickoff": "05 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": -0.0,
+          "returns": 3.19,
+          "playing": 0.238,
+          "appearances": 32,
+          "defensive_multiplier": 0.55,
+          "attacking_multiplier": 0.679,
+          "projected": -0.15,
+          "points_before": 14,
+          "actual": null
+        },
+        "42937": {
+          "name": "Santi García",
+          "position": "MID",
+          "club": "Gil Vicente",
+          "value": 1000000,
+          "opponent": "E. Amadora",
+          "at_home": false,
+          "kickoff": "06 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": 3.45,
+          "returns": 3.62,
+          "playing": 0.964,
+          "appearances": 69,
+          "defensive_multiplier": 1.419,
+          "attacking_multiplier": 1.123,
+          "projected": 3.92,
+          "points_before": 13,
+          "actual": null
+        },
+        "31229": {
+          "name": "Xeka",
+          "position": "MID",
+          "club": "Estoril",
+          "value": 500000,
+          "opponent": "V. Guimarães",
+          "at_home": true,
+          "kickoff": "06 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 1.13,
+          "returns": 3.02,
+          "playing": 0.531,
+          "appearances": 31,
+          "defensive_multiplier": 1.324,
+          "attacking_multiplier": 1.127,
+          "projected": 1.3,
+          "points_before": 3,
+          "actual": null
+        },
+        "41718": {
+          "name": "Filipe Soares",
+          "position": "MID",
+          "club": "Nacional",
+          "value": 500000,
+          "opponent": "Benfica",
+          "at_home": true,
+          "kickoff": "05 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": -0.32,
+          "returns": 2.82,
+          "playing": 0.179,
+          "appearances": 43,
+          "defensive_multiplier": 0.55,
+          "attacking_multiplier": 0.679,
+          "projected": -0.41,
+          "points_before": 12,
+          "actual": null
+        },
+        "43298": {
+          "name": "Luis Suárez",
+          "position": "FWD",
+          "club": "Sporting",
+          "value": 6500000,
+          "opponent": "Marítimo",
+          "at_home": true,
+          "kickoff": "04 DEZ 20:15",
+          "club_has_history": true,
+          "season_rate": 5.08,
+          "returns": 5.22,
+          "playing": 0.977,
+          "appearances": 44,
+          "defensive_multiplier": 1.07,
+          "attacking_multiplier": 1.1,
+          "projected": 5.35,
+          "points_before": 19,
+          "actual": null
+        },
+        "42896": {
+          "name": "Pavlidis",
+          "position": "FWD",
+          "club": "Benfica",
+          "value": 6000000,
+          "opponent": "Nacional",
+          "at_home": false,
+          "kickoff": "05 DEZ 15:30",
+          "club_has_history": true,
+          "season_rate": 4.94,
+          "returns": 5.0,
+          "playing": 0.99,
+          "appearances": 79,
+          "defensive_multiplier": 1.167,
+          "attacking_multiplier": 1.007,
+          "projected": 5.0,
+          "points_before": 37,
+          "actual": null
+        },
+        "42749": {
+          "name": "Óscar Aranda",
+          "position": "FWD",
+          "club": "Famalicão",
+          "value": 500000,
+          "opponent": "Académico Viseu",
+          "at_home": true,
+          "kickoff": "06 DEZ 20:30",
+          "club_has_history": true,
+          "season_rate": 3.18,
+          "returns": 3.27,
+          "playing": 0.977,
+          "appearances": 45,
+          "defensive_multiplier": 1.094,
+          "attacking_multiplier": 1.1,
+          "projected": 3.33,
+          "points_before": 8,
+          "actual": null
+        },
+        "26072": {
+          "name": "Gonçalo Paciência",
+          "position": "FWD",
+          "club": "Santa Clara",
+          "value": 1000000,
+          "opponent": "FC Porto",
+          "at_home": true,
+          "kickoff": "05 DEZ 18:00",
+          "club_has_history": true,
+          "season_rate": 3.13,
+          "returns": 3.41,
+          "playing": 0.938,
+          "appearances": 22,
+          "defensive_multiplier": 0.757,
+          "attacking_multiplier": 0.615,
+          "projected": 2.51,
+          "points_before": 23,
+          "actual": null
+        }
+      },
+      "coach": {
+        "id": "622",
+        "name": "Marco Silva",
+        "club": "Benfica",
+        "points_before": 32,
+        "metodo": "jogo",
+        "alem_do_resultado": 3.72,
+        "opponent": "Nacional",
+        "at_home": false,
+        "projected_rate": 4.91,
         "actual": null
       }
     }
