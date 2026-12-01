@@ -14,7 +14,8 @@ from __future__ import annotations
 
 import math
 from collections.abc import Collection, Iterable, Mapping, Sequence
-from statistics import mean, pstdev
+from datetime import datetime, timedelta
+from statistics import mean, median_high, pstdev
 from typing import Any
 
 from .models import ClubRecord, Fixture, MarketPlayer, Player, Position
@@ -105,6 +106,31 @@ def clubs_playing_in(fixtures: Iterable[Fixture], round_number: int) -> set[str]
     return playing
 
 
+#: How far ahead of the middle of its round a match can kick off and still be
+#: that round's opener. Further ahead than this it is a match brought forward —
+#: §15.3's «jogo antecipado» — which scores normally in its own round and does
+#: not open that round early for the round before it.
+#:
+#: Measured on the calendar of 01/12/2026, matchdays 1 to 18: an ordinary
+#: round's first kickoff is at most 2 days 3 hours ahead of its middle (16, the
+#: one over Christmas). The two brought-forward matches are 7 days 21 hours
+#: ahead (Sporting-Santa Clara, 17) and 11 days 19 hours (Alverca-FC Porto, 18,
+#: which Record's page dates «05 JAN» and the league 15 January). Three days
+#: separates them the same way; four leaves room on both sides.
+BROUGHT_FORWARD = timedelta(days=4)
+
+
+def _round_opens(kickoffs: Sequence[datetime]) -> datetime:
+    """When a round begins, for §15.3: its first kickoff that is not a match
+    brought forward. `kickoffs` must be sorted and not empty.
+
+    The middle is the upper one of an even count, so a brought-forward
+    minority can never be what the round is measured from.
+    """
+    middle = median_high(kickoffs)
+    return next(moment for moment in kickoffs if moment >= middle - BROUGHT_FORWARD)
+
+
 def voided_fixtures(fixtures: Iterable[Fixture], round_number: int) -> list[Fixture]:
     """The matches of that round §15.3 has already struck out.
 
@@ -115,9 +141,37 @@ def voided_fixtures(fixtures: Iterable[Fixture], round_number: int) -> list[Fixt
     9 September, after round 4 had started: Pavlidis was on the page at 9.19
     and collected nothing.
 
-    A match counts as voided when it kicks off after the first kickoff of the
-    next round, and also when the round is otherwise arranged and it alone has
-    no date — nobody plays a match nobody has scheduled.
+    A match counts as voided when it kicks off after the next round opens, and
+    also when the round is otherwise arranged and it alone has no date — nobody
+    plays a match nobody has scheduled.
+
+    THE NEXT ROUND OPENS AT ITS BLOCK, NOT AT A MATCH BROUGHT FORWARD. The zero
+    in §15.3 is for a match POSTPONED («jogo adiado») past the start of the next
+    round; a match brought forward from the next round «pontua normalmente»,
+    and nothing there makes it open its round early. Until 01/12/2026 this
+    measured from the next round's first kickoff whatever it was, and the
+    calendar of the turn of the year showed what that does:
+
+      * Sporting-Santa Clara of matchday 17 on Saturday 2 January struck the
+        two Sunday matches of matchday 16 the day after, both scheduled there
+        from the start (O Jogo, 25/11/2026, with the league's table);
+      * Alverca-FC Porto of matchday 18, which Record's page dates «05 JAN»
+        and the league 15 January, struck eight of matchday 17's nine matches.
+
+    `BROUGHT_FORWARD` says how far ahead of its round a match must be to count
+    as brought forward. Three things it cannot see:
+
+      * a match truly postponed into the gap between a brought-forward match
+        and the block of the next round. The site may count that one as late,
+        and this will not strike it. `watch_postponed.py` and the page's
+        «check the press» line are for that;
+      * a match brought forward by less than `BROUGHT_FORWARD` — the Tuesday
+        before a weekend round. It still opens its round, as every first
+        kickoff did before. None existed on 01/12/2026;
+      * a next round with only its brought-forward match dated. The middle of
+        one kickoff is that kickoff, and it opens the round. The league
+        publishes its kickoffs four rounds at a time, so a round is normally
+        dated whole or not at all.
 
     NOTHING IS VOIDED WHERE THE CALENDAR IS SILENT, and the silence has two
     shapes. The far end of a season carries dates without times, so a round
@@ -138,15 +192,15 @@ def voided_fixtures(fixtures: Iterable[Fixture], round_number: int) -> list[Fixt
     """
     this_round = [f for f in fixtures if f.round_number == round_number]
     starts = [moment for f in this_round if (moment := f.starts_at) is not None]
-    nexts = [
+    nexts = sorted(
         moment
         for f in fixtures
         if f.round_number == round_number + 1 and (moment := f.starts_at) is not None
-    ]
+    )
     if not starts or not nexts:
         return []
 
-    opens = min(nexts)
+    opens = _round_opens(nexts)
     arranged = len(starts) >= len(this_round) - 1
     struck = []
     for fixture in this_round:

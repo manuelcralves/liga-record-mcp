@@ -186,6 +186,111 @@ def test_a_round_with_only_a_kickoff_or_two_confirmed_voids_nothing():
     assert voided_in(nearly, 8) == {"Nacional", "Rio Ave"}
 
 
+# --- a match brought forward from the next round ---------------------------------
+
+
+def january(*, misdated=False, postponed=None):
+    """The shape of the 2026/27 calendar over the turn of the year, moved to
+    dates near today so the label's missing year is not in doubt.
+
+    Round 16 plays its block over four days, and two matches on the Sunday
+    after. Round 17 sends one match forward to the Saturday before that Sunday
+    (Sporting-Santa Clara, 2 January) and plays the rest a week later. With
+    `misdated`, round 18 carries the date Record's own page gave Alverca-FC
+    Porto, «05 JAN», twelve days ahead of a round the league plays from the
+    15th."""
+    sixteen = [
+        fixture(16, "Santa Clara", "E. Amadora", SOON),
+        fixture(16, "FC Porto", "Nacional", SOON + timedelta(days=1)),
+        fixture(16, "Benfica", "Sporting", SOON + timedelta(days=2)),
+        fixture(16, "Estoril", "Alverca", SOON + timedelta(days=3)),
+        fixture(16, "Moreirense", "Académico Viseu", SOON + timedelta(days=7)),
+        fixture(16, "V. Guimarães", "Rio Ave", SOON + timedelta(days=7, hours=5)),
+    ]
+    if postponed is not None:
+        sixteen.append(fixture(16, "Casa Pia", "Famalicão", postponed))
+    seventeen = [
+        fixture(17, "Sporting", "Santa Clara", SOON + timedelta(days=6)),
+        fixture(17, "Alverca", "Marítimo", SOON + timedelta(days=14)),
+        fixture(17, "Arouca", "Benfica", SOON + timedelta(days=14, hours=3)),
+        fixture(17, "Sp. Braga", "FC Porto", SOON + timedelta(days=14, hours=5)),
+        fixture(17, "E. Amadora", "Estoril", SOON + timedelta(days=15)),
+    ]
+    alverca_porto = SOON + timedelta(days=9 if misdated else 19)
+    eighteen = [
+        fixture(18, "Alverca", "FC Porto", alverca_porto),
+        fixture(18, "Nacional", "Santa Clara", SOON + timedelta(days=20)),
+        fixture(18, "Sporting", "E. Amadora", SOON + timedelta(days=20, hours=5)),
+        fixture(18, "Académico Viseu", "Benfica", SOON + timedelta(days=21)),
+    ]
+    return sixteen + seventeen + eighteen
+
+
+def test_a_match_brought_forward_from_the_next_round_does_not_open_it():
+    """§15.3: a match brought forward from the next round «pontua normalmente»,
+    and the zero is for a match POSTPONED past the start of the next round. The
+    two Sunday matches of round 16 were scheduled there from the start; one
+    match of round 17 the day before does not make them late."""
+    assert voided_in(january(), 16) == set()
+
+
+def test_a_date_the_calendar_got_wrong_does_not_strike_a_round():
+    """Record's page dated Alverca-FC Porto «05 JAN». Read as round 18
+    beginning that night, it struck eight of round 17's nine matches."""
+    assert voided_in(january(misdated=True), 17) == set()
+
+
+def test_the_brought_forward_match_itself_still_counts():
+    """It scores normally, in its own round: Sporting and Santa Clara keep
+    their week in round 17."""
+    weeks = round_weeks({}, january(misdated=True), 17)
+    assert weeks["Sporting"]["opponent"] == "Santa Clara"
+    assert weeks["Santa Clara"]["opponent"] == "Sporting"
+
+
+def test_a_match_postponed_past_the_next_rounds_block_is_still_struck():
+    """Moreirense-Benfica of round 3, played after round 4 had properly
+    begun: still zero, brought-forward match or not."""
+    late = SOON + timedelta(days=16)
+    assert voided_in(january(postponed=late), 16) == {"Casa Pia", "Famalicão"}
+
+
+def test_a_friday_opener_still_opens_the_round():
+    """An ordinary round opens on its first kickoff. The Friday match is two
+    days before the round's middle, well inside it, and a match of the round
+    before played after it is still late."""
+    fixtures = [
+        fixture(8, "Benfica", "Arouca", SOON),
+        fixture(8, "Moreirense", "Casa Pia", SOON + timedelta(days=15)),
+        fixture(9, "Arouca", "Benfica", SOON + timedelta(days=14)),
+        fixture(9, "Estoril", "Sporting", SOON + timedelta(days=16)),
+        fixture(9, "Nacional", "Rio Ave", SOON + timedelta(days=16, hours=3)),
+        fixture(9, "Gil Vicente", "Famalicão", SOON + timedelta(days=17)),
+    ]
+    assert voided_in(fixtures, 8) == {"Moreirense", "Casa Pia"}
+
+
+@pytest.mark.parametrize("ahead, struck", [(3, True), (5, False)])
+def test_brought_forward_means_more_than_four_days_ahead(ahead, struck):
+    """`BROUGHT_FORWARD`, pinned from both sides. Round 9's first match is
+    `ahead` days before the middle of its round; a match of round 8 half a day
+    after it is late if that first match opened round 9, and on time if it was
+    brought forward."""
+    middle = SOON + timedelta(days=14)
+    first = middle - timedelta(days=ahead)
+    fixtures = [
+        fixture(8, "Benfica", "Arouca", SOON),
+        fixture(8, "Moreirense", "Casa Pia", first + timedelta(hours=12)),
+        fixture(9, "Estoril", "Sporting", first),
+        fixture(9, "Arouca", "Benfica", middle - timedelta(hours=1)),
+        fixture(9, "Nacional", "Rio Ave", middle),
+        fixture(9, "Gil Vicente", "Famalicão", middle + timedelta(hours=1)),
+        fixture(9, "Santa Clara", "Alverca", middle + timedelta(days=1)),
+    ]
+    expected = {"Moreirense", "Casa Pia"} if struck else set()
+    assert voided_in(fixtures, 8) == expected
+
+
 def test_a_club_with_two_matches_in_one_round_keeps_the_one_it_plays():
     """A postponed match rebucketed into the round of its new date puts a club
     in two fixtures. Striking out one of them must not erase the other, nor
