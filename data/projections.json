@@ -5437,7 +5437,7 @@
       "fully_settled": true
     },
     "13": {
-      "recorded_at": "2026-12-01T20:26:01.264361+00:00",
+      "recorded_at": "2026-12-03T20:01:59.988096+00:00",
       "estimator": "valuation+fixture+recency",
       "evidence": {
         "archive_players": 287,
@@ -5463,23 +5463,23 @@
         "starters": [
           "38800",
           "43299",
-          "43426",
           "41670",
-          "33728",
-          "42835",
-          "43369",
+          "43510",
           "42937",
           "43354",
+          "33728",
+          "42835",
+          "43298",
           "42896",
-          "43298"
+          "42749"
         ],
         "bench": [
           "43029",
-          "43510",
-          "31229",
-          "42749"
+          "43426",
+          "43369",
+          "26072"
         ],
-        "captain": "42896"
+        "captain": "43298"
       },
       "advised": {
         "starters": [
@@ -5956,15 +5956,15 @@
         }
       },
       "coach": {
-        "id": "622",
-        "name": "Marco Silva",
-        "club": "Benfica",
-        "points_before": 32,
+        "id": "206",
+        "name": "Paulo Fonseca",
+        "club": "Sporting",
+        "points_before": 5,
         "metodo": "jogo",
         "alem_do_resultado": 3.72,
-        "opponent": "Nacional",
-        "at_home": false,
-        "projected_rate": 4.91,
+        "opponent": "Marítimo",
+        "at_home": true,
+        "projected_rate": 5.51,
         "actual": null
       }
     }

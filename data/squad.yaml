@@ -35,8 +35,8 @@ team:
 # ENQUANTO ISTO DISSER UMA JORNADA VELHA, TUDO MENTE EM SILENCIO. A 06/11 a
 # pagina foi reconstruida com o boletim novo ja em data/boletim/ e continuou a
 # escalar o Elimbi, lesionado, porque isto dizia 10 e o load_bulletin da ronda
-# 10 encontra o boletim de 29/10, que nao o trazia. A folha abaixo e ainda a da
-# jornada 12 e repete-se sozinha pelo 6.14 ate ser mudada.
+# 10 encontra o boletim de 29/10, que nao o trazia. A folha abaixo ja e a da
+# jornada 13, entregue a 03/12.
 round: 13
 
 players:
@@ -283,30 +283,30 @@ players:
 #
 # O TERCEIRO DO BANCO CONTINUA A NAO COBRIR NADA: os tres medios suplentes
 # (Filipe Soares, Liziero, Xeka) estao todos no boletim outra vez.
-# A FOLHA DA JORNADA 12, como o Manuel a entregou a 27/11 e lida de volta da
-# pagina da equipa antes do fecho (20:00): 3-5-2, plantel a 38.35M com 1.65M de
-# saldo depois da troca Altimira -> Pablo Rosario. E a folha que o modelo
-# aconselhou com o boletim de 27/11. O banco leva o Xeka, castigado, no lugar do
-# medio: os outros dois medios de fora, Liziero e Filipe Soares, estao
-# lesionados, por isso esse lugar nao cobre ninguem esta jornada.
+# A FOLHA DA JORNADA 13, como o Manuel a entregou a 03/12 e lida de volta da
+# pagina da equipa nessa noite, na vespera do fecho (sexta 04/12, 20:00): 3-4-3,
+# a folha que o modelo aconselhou a 01/12, ANTES do boletim das 23h. Ainda sem a
+# transferencia (sai o Fukui, entra o Ze Carlos Ferreira), que espera pelo
+# boletim. O banco tem um suplente por posicao, por isso a ordem nao conta
+# (§10.3(i) so a usa entre suplentes da mesma posicao).
 selection:
   starters:
     - "38800"    # Diogo Costa        GR   FC Porto
     - "43299"    # Bednarek           DEF  FC Porto
-    - "43426"    # Javi Sánchez       DEF  Arouca
     - "41670"    # Zaidu              DEF  FC Porto
-    - "33728"    # Samu               MED  V. Guimarães
-    - "42835"    # Fukui              MED  Arouca
-    - "43369"    # Espen Van Ee       MED  Arouca
+    - "43510"    # Finn van Breemen   DEF  Famalicão
     - "42937"    # Santi García       MED  Gil Vicente
     - "43354"    # Pablo Rosario      MED  FC Porto
-    - "42896"    # Pavlidis           AVA  Benfica
+    - "33728"    # Samu               MED  V. Guimarães
+    - "42835"    # Fukui              MED  Arouca
     - "43298"    # Luis Suárez        AVA  Sporting
+    - "42896"    # Pavlidis           AVA  Benfica
+    - "42749"    # Óscar Aranda       AVA  Famalicão
   bench:
     - "43029"    # Carevic            GR   Famalicão
-    - "43510"    # Finn van Breemen   DEF  Famalicão
-    - "31229"    # Xeka               MED  Estoril (castigado)
-    - "42749"    # Óscar Aranda       AVA  Famalicão
-  captain: "42896"    # Pavlidis
-  coach: "622"        # Marco Silva, Benfica — o primeiro da lista do modelo
-                      # nesta jornada (em casa com o Famalicao, 4.77).
+    - "43426"    # Javi Sánchez       DEF  Arouca
+    - "43369"    # Espen Van Ee       MED  Arouca
+    - "26072"    # Gonçalo Paciência  AVA  Santa Clara
+  captain: "43298"    # Luis Suárez
+  coach: "206"        # Paulo Fonseca, Sporting — o primeiro da lista do modelo
+                      # nesta jornada (em casa com o Maritimo, 5.51).
