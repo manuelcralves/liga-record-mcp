@@ -71,6 +71,15 @@ chips:
       com o Rio Ave em 17.º na classificação real. Jogado pelo Manuel a 27/11,
       antes do fecho da jornada 12, e lido de volta no editor do zerozero, que
       rotula esta janela como «Jornada 11».
+  - jornada: 13
+    clube: Estoril
+    para: 16
+    nota: >-
+      desceu 3 (do 13.º), o chip semanal — +8,5 esperados na página de 01/12,
+      com o Estoril em 18.º na classificação real. Jogado pelo Manuel entre
+      01/12 e 03/12, antes do fecho da jornada 13, e lido de volta no editor do
+      zerozero a 03/12, que rotula esta janela como «Jornada 12» e diz «Já
+      utilizaste o chip desta jornada».
 # Exemplo, depois de entregar:
 #
 # entrada:
