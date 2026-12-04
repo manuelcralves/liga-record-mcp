@@ -5437,7 +5437,7 @@
       "fully_settled": true
     },
     "13": {
-      "recorded_at": "2026-12-03T20:01:59.988096+00:00",
+      "recorded_at": "2026-12-04T12:52:17.910166+00:00",
       "estimator": "valuation+fixture+recency",
       "evidence": {
         "archive_players": 287,
@@ -5458,7 +5458,7 @@
           5
         ]
       },
-      "squad_value": 38350000,
+      "squad_value": 38150000,
       "filed": {
         "starters": [
           "38800",
@@ -5468,7 +5468,7 @@
           "42937",
           "43354",
           "33728",
-          "42835",
+          "42504",
           "43298",
           "42896",
           "42749"
@@ -5490,7 +5490,7 @@
           "42937",
           "43354",
           "33728",
-          "42835",
+          "42504",
           "43298",
           "42896",
           "42749"
@@ -5783,23 +5783,23 @@
           "points_before": 19,
           "actual": null
         },
-        "42835": {
-          "name": "Fukui",
+        "42504": {
+          "name": "Zé Carlos Ferreira",
           "position": "MID",
-          "club": "Arouca",
-          "value": 750000,
-          "opponent": "Sp. Braga",
+          "club": "Gil Vicente",
+          "value": 550000,
+          "opponent": "E. Amadora",
           "at_home": false,
-          "kickoff": "05 DEZ 20:30",
+          "kickoff": "06 DEZ 15:30",
           "club_has_history": true,
-          "season_rate": 3.18,
-          "returns": 3.29,
-          "playing": 0.974,
-          "appearances": 75,
-          "defensive_multiplier": 0.55,
-          "attacking_multiplier": 0.699,
-          "projected": 2.55,
-          "points_before": 17,
+          "season_rate": 2.52,
+          "returns": 2.92,
+          "playing": 0.897,
+          "appearances": 55,
+          "defensive_multiplier": 1.419,
+          "attacking_multiplier": 1.123,
+          "projected": 2.83,
+          "points_before": 10,
           "actual": null
         },
         "43304": {
@@ -5817,9 +5817,10 @@
           "appearances": 32,
           "defensive_multiplier": 0.55,
           "attacking_multiplier": 0.679,
-          "projected": -0.15,
+          "projected": -1.0,
           "points_before": 14,
-          "actual": null
+          "actual": null,
+          "unavailable": "lesionado a 04/12"
         },
         "42937": {
           "name": "Santi García",
@@ -5874,9 +5875,10 @@
           "appearances": 43,
           "defensive_multiplier": 0.55,
           "attacking_multiplier": 0.679,
-          "projected": -0.41,
+          "projected": -1.0,
           "points_before": 12,
-          "actual": null
+          "actual": null,
+          "unavailable": "lesionado a 04/12"
         },
         "43298": {
           "name": "Luis Suárez",

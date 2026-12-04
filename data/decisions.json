@@ -58,6 +58,22 @@
     "out": "Altimira"
    }
   },
+  "13": {
+   "captain": null,
+   "coach": null,
+   "field_size": null,
+   "followed": null,
+   "holiday": false,
+   "note": "",
+   "our_points": null,
+   "our_rank": null,
+   "recorded_at": "2026-12-04T12:52:16.621342+00:00",
+   "suggested": null,
+   "transfer": {
+    "in": "Zé Carlos Ferreira",
+    "out": "Fukui"
+   }
+  },
   "6": {
    "captain": "Pavlidis",
    "coach": "Farioli",

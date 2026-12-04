@@ -169,14 +169,14 @@ players:
     points_total: 19
     points_round: 8
 
-  - id: "42835"
-    name: Fukui
+  - id: "42504"
+    name: Zé Carlos Ferreira
     position: MID
-    club: Arouca
-    value: 750000
+    club: Gil Vicente
+    value: 550000
     initial_value: 750000
-    points_total: 17
-    points_round: 5
+    points_total: 10
+    points_round: 3
 
   - id: "43304"
     name: Liziero
@@ -285,10 +285,15 @@ players:
 # (Filipe Soares, Liziero, Xeka) estao todos no boletim outra vez.
 # A FOLHA DA JORNADA 13, como o Manuel a entregou a 03/12 e lida de volta da
 # pagina da equipa nessa noite, na vespera do fecho (sexta 04/12, 20:00): 3-4-3,
-# a folha que o modelo aconselhou a 01/12, ANTES do boletim das 23h. Ainda sem a
-# transferencia (sai o Fukui, entra o Ze Carlos Ferreira), que espera pelo
-# boletim. O banco tem um suplente por posicao, por isso a ordem nao conta
-# (§10.3(i) so a usa entre suplentes da mesma posicao).
+# a folha que o modelo aconselhou a 01/12. O banco tem um suplente por posicao,
+# por isso a ordem nao conta (§10.3(i) so a usa entre suplentes da mesma posicao).
+#
+# TRANSFERENCIA DA JORNADA 13, a 04/12, depois do boletim das 23h de 03/12 (que
+# nao tinha ninguem do onze nem do banco): saiu o Fukui (Arouca, 0,75M), entrou
+# o Ze Carlos Ferreira (Gil Vicente, 0,55M), cerca de +1 ate ao fim da epoca, a
+# troca que o modelo aconselhava. Ficou com o lugar do Fukui no onze, que e onde
+# o modelo o poe: 2,83 nesta jornada contra 2,55 do Fukui e 2,54 do Van Ee.
+# Lida de volta da pagina da equipa: plantel a 38,15M, saldo 1,85M.
 selection:
   starters:
     - "38800"    # Diogo Costa        GR   FC Porto
@@ -298,7 +303,7 @@ selection:
     - "42937"    # Santi García       MED  Gil Vicente
     - "43354"    # Pablo Rosario      MED  FC Porto
     - "33728"    # Samu               MED  V. Guimarães
-    - "42835"    # Fukui              MED  Arouca
+    - "42504"    # Zé Carlos Ferreira MED  Gil Vicente
     - "43298"    # Luis Suárez        AVA  Sporting
     - "42896"    # Pavlidis           AVA  Benfica
     - "42749"    # Óscar Aranda       AVA  Famalicão
