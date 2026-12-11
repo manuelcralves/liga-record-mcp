@@ -75,10 +75,13 @@ def never_played(player: Player, matches: int) -> bool:
 # one signal no free external source could give us: how often a player actually
 # takes the field.
 #
-# One honest limit: a player who took the field and scored exactly -1 is
-# indistinguishable from one who sat out. That is uncommon — playing carries an
-# editorial rating of roughly 2-3 — and over many rounds the occasional
-# misreading washes out, but a single round should not be treated as certain.
+# One honest limit, and not a small one: a player who took the field and
+# netted exactly -1 is indistinguishable from one who sat out. A keeper who
+# concedes two on a mark of 3 gets there, and so does a defender who concedes
+# three on a 2 — 23 men in rounds 6 and 7, about 4% of those who played. The
+# season the model reads takes the correction from `jogaram` in the round
+# files (source/scores.py). `classify_appearance` below reads the site's
+# `points_round` for the old appearance record, and cannot.
 # --------------------------------------------------------------------------
 
 PLAYED = "played"

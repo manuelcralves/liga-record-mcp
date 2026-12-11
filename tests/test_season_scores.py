@@ -20,6 +20,7 @@ from liga_record_mcp.models import Fixture, Position
 from liga_record_mcp.source.base import SquadSourceError
 from liga_record_mcp.source.scores import (
     consistency_problems,
+    email_score,
     load_official_rounds,
     season_records,
 )
@@ -33,11 +34,17 @@ def player(pid, name, club, points_total=0):
     ).model_copy(update={"club": club})
 
 
-def round_doc(number, jogadores, adiados=(), anulados=None):
+def round_doc(number, jogadores, adiados=(), anulados=None, jogaram=None):
     doc = {"ronda": number, "jogadores": dict(jogadores), "adiados": list(adiados)}
     if anulados:
         doc["anulados_15_3"] = dict(anulados)
+    if jogaram is not None:
+        doc["jogaram"] = jogaram
     return doc
+
+
+def write_round(folder, doc):
+    (folder / f"{doc['ronda']}.json").write_text(json.dumps(doc), encoding="utf-8")
 
 
 def played(number, home, away):
@@ -126,6 +133,149 @@ def test_a_shared_name_is_never_guessed():
     market = {"x": player("x", "Samu", "Alverca")}
     rounds = {6: round_doc(6, {"Samu|FC Porto": -1, "Samu|V. Guimarães": 3})}
     assert season_records(market, rounds) == {}
+
+
+# --- a -1 that was a match ------------------------------------------------------
+#
+# §10.3(i) pays a man who was not used -1, and a man who played can net -1 too:
+# a keeper who concedes two on a mark of 3, a defender who concedes three on a
+# 2. The email cannot tell them apart. In rounds 6-7, 23 men zerozero has on the
+# pitch scored exactly -1, and every one of them read as dropped. `jogaram`, in
+# the round file and written by hand, is how a round says so.
+
+
+def test_a_minus_one_listed_in_jogaram_is_a_match_at_minus_one():
+    """Diogo Costa conceded two at Santa Clara on a 3, and netted -1. He played."""
+    market = {"38800": player("38800", "Diogo Costa", "FC Porto")}
+    rounds = {
+        12: round_doc(12, {"Diogo Costa|FC Porto": 3}),
+        13: round_doc(
+            13,
+            {"Diogo Costa|FC Porto": -1},
+            jogaram={"Diogo Costa|FC Porto": "A Bola, notas de 05/12"},
+        ),
+    }
+    assert season_records(market, rounds)["38800"] == {
+        "played": 2, "points": 2, "available": 2, "rounds": {12: True, 13: True}
+    }
+
+
+def test_jogaram_may_be_a_plain_list():
+    market = {"x": player("x", "Diogo Costa", "FC Porto")}
+    rounds = {
+        13: round_doc(13, {"Diogo Costa|FC Porto": -1}, jogaram=["Diogo Costa|FC Porto"])
+    }
+    assert season_records(market, rounds)["x"]["rounds"] == {13: True}
+
+
+def test_the_rest_of_the_club_keeps_its_absences():
+    """Naming the keeper who played says nothing about the one on the bench."""
+    market = {"x": player("x", "Cláudio Ramos", "FC Porto")}
+    rounds = {
+        13: round_doc(
+            13,
+            {"Diogo Costa|FC Porto": -1, "Cláudio Ramos|FC Porto": -1},
+            jogaram={"Diogo Costa|FC Porto": "A Bola"},
+        )
+    }
+    assert season_records(market, rounds)["x"] == {
+        "played": 0, "points": 0, "available": 1, "rounds": {13: False}
+    }
+
+
+def test_a_player_who_moved_is_named_as_the_email_names_him():
+    """The key is the email's, old club and all, as `_entry` finds him."""
+    market = {"x": player("x", "Stoica", "Sporting")}
+    rounds = {
+        6: round_doc(6, {"Stoica|E. Amadora": -1}, jogaram={"Stoica|E. Amadora": "O Jogo"})
+    }
+    assert season_records(market, rounds)["x"]["rounds"] == {6: True}
+
+
+def test_the_score_itself_is_untouched():
+    """`jogaram` says he played; what he scored is still the email's -1."""
+    from liga_record_mcp.source.scores import email_reading
+
+    doc = round_doc(13, {"Diogo Costa|FC Porto": -1}, jogaram=["Diogo Costa|FC Porto"])
+    assert email_score(doc, "Diogo Costa", "FC Porto") == -1
+    assert email_reading(doc, "Diogo Costa", "FC Porto") == (-1, True)
+    assert email_reading(doc, "Cláudio Ramos", "FC Porto") is None
+
+
+def test_a_jogaram_entry_missing_from_the_email_fails_loudly(tmp_path):
+    write_round(
+        tmp_path,
+        round_doc(13, {"Diogo Costa|FC Porto": -1}, jogaram={"Diogo Kosta|FC Porto": "?"}),
+    )
+    with pytest.raises(SquadSourceError, match="Diogo Kosta"):
+        load_official_rounds(tmp_path, first_round=6)
+
+
+def test_a_jogaram_entry_that_did_not_score_minus_one_fails_loudly(tmp_path):
+    """Any other score already reads as a match: listing it is a wrong man or round."""
+    write_round(
+        tmp_path,
+        round_doc(13, {"Diogo Costa|FC Porto": 2}, jogaram={"Diogo Costa|FC Porto": "?"}),
+    )
+    with pytest.raises(SquadSourceError, match="Diogo Costa"):
+        load_official_rounds(tmp_path, first_round=6)
+
+
+def test_a_jogaram_entry_from_a_club_without_a_match_fails_loudly(tmp_path):
+    write_round(
+        tmp_path,
+        round_doc(
+            11,
+            {"Robles|Estoril": -1},
+            adiados=["Estoril"],
+            jogaram={"Robles|Estoril": "?"},
+        ),
+    )
+    with pytest.raises(SquadSourceError, match="Robles"):
+        load_official_rounds(tmp_path, first_round=6)
+
+
+def test_jogaram_must_name_players_not_be_a_name(tmp_path):
+    """A bare string would be read letter by letter."""
+    write_round(
+        tmp_path, round_doc(13, {"Diogo Costa|FC Porto": -1}, jogaram="Diogo Costa|FC Porto")
+    )
+    with pytest.raises(SquadSourceError, match="jogaram"):
+        load_official_rounds(tmp_path, first_round=6)
+
+
+def test_a_jogaram_entry_that_is_not_a_key_fails_loudly(tmp_path):
+    """A name and a club as a pair, not a key: refused by name, not a TypeError."""
+    write_round(
+        tmp_path,
+        round_doc(13, {"Diogo Costa|FC Porto": -1}, jogaram=[["Diogo Costa", "FC Porto"]]),
+    )
+    with pytest.raises(SquadSourceError, match="Diogo Costa"):
+        load_official_rounds(tmp_path, first_round=6)
+
+
+def test_a_jogaram_entry_from_a_match_voided_by_15_3_fails_loudly(tmp_path):
+    """§15.3 scored the match at nothing: no one was in goal for it to count."""
+    write_round(
+        tmp_path,
+        round_doc(
+            13,
+            {"Trubin|Benfica": -1},
+            anulados={"Benfica": "jogado depois da ronda seguinte"},
+            jogaram=["Trubin|Benfica"],
+        ),
+    )
+    with pytest.raises(SquadSourceError, match="Trubin"):
+        load_official_rounds(tmp_path, first_round=6)
+
+
+def test_the_real_email_has_diogo_costa_playing_round_13():
+    """A Bola: he conceded two at Santa Clara. Melro's 52 only adds up that way."""
+    rounds = load_official_rounds(ROOT / "data" / "pontuacoes", first_round=6)
+    market = {"38800": player("38800", "Diogo Costa", "FC Porto")}
+    assert season_records(market, {13: rounds[13]})["38800"] == {
+        "played": 1, "points": -1, "available": 1, "rounds": {13: True}
+    }
 
 
 def test_the_real_email_puts_pavlidis_on_one_match_and_nine_points():

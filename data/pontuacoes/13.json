@@ -1,5 +1,5 @@
 {
- "_": "Pontuações oficiais da jornada 13, que o site chama «8.ª ronda», do email semanal ligarecord@record.pt de 08/12/2026 03:13. Chaves nome|clube; 534 jogadores e os 18 treinadores. Gerado directamente do corpo do email, lido pelo conector do Gmail e extraído do transcript da sessão, sem transcrição a mão.\n\nNENHUM JOGO ADIADO. Os dezoito clubes trazem pontuações e nenhum plantel vem todo a zero, que é como o email escreve um jogo que não se realizou. `adiados` fica vazio.\n\nO ESTORIL-MARÍTIMO DA JORNADA 11 CONTINUA POR JOGAR (4/1/2027). Não é desta jornada e não mexe neste ficheiro: o que fazer quando se jogar está no 11.json.",
+ "_": "Pontuações oficiais da jornada 13, que o site chama «8.ª ronda», do email semanal ligarecord@record.pt de 08/12/2026 03:13. Chaves nome|clube; 534 jogadores e os 18 treinadores. Gerado directamente do corpo do email, lido pelo conector do Gmail e extraído do transcript da sessão, sem transcrição a mão.\n\nNENHUM JOGO ADIADO. Os dezoito clubes trazem pontuações e nenhum plantel vem todo a zero, que é como o email escreve um jogo que não se realizou. `adiados` fica vazio.\n\nO ESTORIL-MARÍTIMO DA JORNADA 11 CONTINUA POR JOGAR (4/1/2027). Não é desta jornada e não mexe neste ficheiro: o que fazer quando se jogar está no 11.json.\n\nJOGARAM, ESCRITO À MÃO A 11/12/2026. O email dá -1 a quem não foi utilizado e também a quem jogou e somou -1: um guarda-redes que sofre dois com nota 3, um defesa que sofre três com nota 2. Os nomes em `jogaram` jogaram, cada um com a fonte, e o modelo lê-os como jogo (source/scores.py). Vieram do scripts/check_minus_ones.py: no Casa Pia, FC Porto, Rio Ave e Santa Clara todos os guarda-redes da lista tinham -1 num jogo que o clube jogou, e o Javi Sánchez, do plantel, tinha -1 com o Arouca a sofrer três. As pontuações não mudam.",
  "ronda": 13,
  "ronda_do_site": 8,
  "recebido": "2026-12-08",
@@ -560,5 +560,12 @@
   "Paulo Fonseca|Sporting": 6,
   "Tiago Margarido|V. Guimarães": 2
  },
- "adiados": []
+ "adiados": [],
+ "jogaram": {
+  "Diogo Costa|FC Porto": "Santa Clara 2-2 FC Porto, 05/12/2026. Jogou e sofreu dois nos minutos finais: A Bola, notas do FC Porto, «DIOGO COSTA (5)» (https://www.abola.pt/noticias/raca-de-gabri-balao-de-borja-e-a-muralha-cedeu-as-notas-do-fc-porto-2026120515410151792). E o 52 do Melro na jornada só fecha com este -1 a contar e sem o Carevic a entrar do banco. Escrito a 11/12/2026.",
+  "Lucas França|Santa Clara": "Santa Clara 2-2 FC Porto, 05/12/2026. Na baliza do Santa Clara: defendeu o cabeceamento do Samu e foi batido pelo Borja Sainz aos 78' (Flashscore, https://www.flashscore.pt/noticias/futebol-liga-portugal-betclic-os-bravos-acorianos-desafiaram-a-furia-espanhola-santa-clara-empata-o-fc-porto/vZcs7qhL/). Escrito a 11/12/2026.",
+  "Ennio van der Gouw|Rio Ave": "Rio Ave 2-2 Casa Pia, 06/12/2026. Na baliza do Rio Ave, primeiro do onze e sem ser substituído (Rio Ave FC, https://rioavefc.pt/noticias/rio-ave-fc-virou-ao-intervalo-mas-cedeu-o-empate-ao-casa-pia-ac/). Escrito a 11/12/2026.",
+  "Patrick Sequeira|Casa Pia": "Rio Ave 2-2 Casa Pia, 06/12/2026. Na baliza do Casa Pia, primeiro do onze e sem ser substituído (Rio Ave FC, a mesma página: https://rioavefc.pt/noticias/rio-ave-fc-virou-ao-intervalo-mas-cedeu-o-empate-ao-casa-pia-ac/). Escrito a 11/12/2026.",
+  "Javi Sánchez|Arouca": "Sp. Braga 3-2 Arouca, 05/12/2026. Jogou: nota 6,8, 56 passes certos em 65, numa defesa que sofreu três (Dia de Jogo, https://diadejogo.pt/noticias/notas-braga-arouca-2026-12-05). Escrito a 11/12/2026."
+ }
 }

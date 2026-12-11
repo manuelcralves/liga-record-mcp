@@ -62,7 +62,7 @@ class Step(NamedTuple):
     """One thing the routine does, and what it means when it declines.
 
     The slug is what --only takes. It exists because not every place that runs
-    this wants every step: the scheduled task here wants all six, and the job
+    this wants every step: the scheduled task here wants all of them, and the job
     on GitHub wants the two that write the ledger and nothing that writes a
     page. Selecting steps beats a second copy of the refusal table somewhere
     else — a copy drifts, and the drift shows up as a job reporting failure
@@ -113,6 +113,11 @@ STEPS = [
         ["scripts/build_dashboard.py", "--both"],
         needs_league=True,
     ),
+    # Changes nothing either: it names the newest round's -1s that may be a
+    # man who played — every club whose keepers all read -1, and the squad's
+    # defenders behind three conceded — for the press to settle and
+    # `jogaram` to record. Until then the season reads each one as dropped.
+    Step("jogaram", "-1 a confirmar", ["scripts/check_minus_ones.py"]),
     # Last, and it changes nothing: it says what the ledger is still waiting
     # for. Everything above records what the site says; this names the part
     # only the manager knows, which is the part that goes missing.

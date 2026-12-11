@@ -1276,8 +1276,11 @@ def record_appearances(round_number: int | None = None) -> dict[str, Any]:
         "rounds_on_file": recorded_rounds(updated),
         "file": str(APPEARANCES_PATH),
         "caveat": (
-            "a player who took the field and scored exactly -1 reads as unused; "
-            "uncommon, and it washes out over rounds"
+            "a player who took the field and netted exactly -1 reads as unused "
+            "here: a keeper conceding two on a mark of 3, a defender conceding "
+            "three on a 2 — about 4% of those who played in rounds 6-7. The "
+            "season the model reads corrects it from `jogaram` in "
+            "data/pontuacoes; this record does not"
         ),
     }
 

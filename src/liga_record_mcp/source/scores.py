@@ -18,14 +18,43 @@ HOW A ROUND IS READ.
   * A club in `adiados` or `anulados_15_3` had no match worth reading: all its
     players read 0 whether or not they took the field, so the round counts for
     none of them.
-  * -1 is §10.3(i)'s mark for a player who was not used: available, not played.
+  * -1 is §10.3(i)'s mark for a player who was not used: available, not played
+    — unless the round file names him in `jogaram`, below.
   * Every other score, 0 included, is a player who played. Zero is a real
     score — Lekovic made 0 for E. Amadora on matchday 6.
   * A player absent from a round's email was not on the league's list that
     round, and the round does not count for him.
 
-What it cannot see is the man who played and netted exactly -1: he reads as
-unused. The site's total had the same blind spot, and it is rare.
+A MAN WHO PLAYED CAN NET -1 TOO, and it is not rare. A keeper who concedes two
+on a mark of 3 makes exactly -1, and so does a defender who concedes three on a
+2. Checked against zerozero's minutes, 23 men who took the field in rounds 6
+and 7 scored -1 in the emails — about 4% of those who played — and every one
+of them read as dropped. In the two rebuilt seasons it is 6-10% of a keeper's
+appearances and 5-7% of a defender's; a midfielder or a forward gets there
+only with a red card. Diogo Costa conceded two at Santa Clara on
+5 December, netted -1, and went into round 14 at 0.645 to play instead of
+0.982.
+
+The email cannot tell the two apart, so the round file says it, by hand, as it
+does for §15.3: `jogaram` maps each "name|club" key, as the email writes it, to
+where it was seen. A list of keys is read too. `load_official_rounds` refuses
+an entry that is not in the round, that did not score exactly -1 (any other
+score already reads as a match), or whose club had no match.
+
+What to write there comes from `minus_ones_to_check`, which names the clubs
+whose every keeper reads -1 in a match the club played — one of them was in
+goal — and the squad's defenders who read -1 behind a defence that let in
+three. It points and never decides: the press says who played.
+
+MEASURED, AND WORTH SAYING PLAINLY: in aggregate this buys nothing. Reading
+every played -1 correctly is worth +0.0041 and +0.0022 of correlation on the
+two rebuilt seasons, about the +0.003 bar, and most of it is in outfield men
+the email gives no handle on. The keepers alone — what a list kept by hand can
+reach — are worth -0.0000 and +0.0014. What the list buys is the one man it
+names, who otherwise loses a third of his chance of playing for two rounds
+running. Inferring "played" from the result instead, by striking any -1 the
+score made possible, lost 0.0031 on 2024/25 and was refused.
+`scripts/measure_played_minus_one.py` repeats all of it.
 """
 
 from __future__ import annotations
@@ -33,9 +62,9 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable, Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
-from ..models import Fixture
+from ..models import Fixture, Position
 from ..stats import UNUSED_PENALTY
 from .base import SquadSourceError
 
@@ -75,8 +104,49 @@ def load_official_rounds(
             raise SquadSourceError(
                 f"{file} says it is round {doc.get('ronda')}, not {file.stem}"
             )
+        _check_played_anyway(file, doc)
         rounds[int(file.stem)] = doc
     return rounds
+
+
+def _check_played_anyway(file: Path, doc: Mapping[str, Any]) -> None:
+    """Refuse a `jogaram` entry that cannot be what it claims.
+
+    It is written by hand, so it is checked the way the module checks the rest
+    of a round: loudly. A name that is not in the round is a typo, and a typo
+    would quietly do nothing. A score other than -1 already reads as a match,
+    so listing it means the wrong man or the wrong round. And a club without a
+    match had no keeper in goal for anyone to see.
+    """
+    listed = doc.get("jogaram")
+    if listed is None:
+        return
+    if not isinstance(listed, (list, dict)):
+        raise SquadSourceError(
+            f"{file}: 'jogaram' must list name|club keys, not be a "
+            f"{type(listed).__name__}"
+        )
+    table = doc["jogadores"]
+    without = _without_a_match(doc)
+    for key in listed:
+        if not isinstance(key, str):
+            raise SquadSourceError(
+                f"{file}: 'jogaram' lists {key!r}, which is not a name|club key"
+            )
+        if key not in table:
+            raise SquadSourceError(
+                f"{file}: '{key}' is in 'jogaram' but not in the round's players"
+            )
+        if table[key] != UNUSED_PENALTY:
+            raise SquadSourceError(
+                f"{file}: '{key}' is in 'jogaram' with {table[key]}, not "
+                f"{UNUSED_PENALTY} — any other score already reads as a match"
+            )
+        if key.split("|", 1)[1] in without:
+            raise SquadSourceError(
+                f"{file}: '{key}' is in 'jogaram' but his club had no match "
+                "this round"
+            )
 
 
 def _entry(doc: Mapping[str, Any], name: str, club: str) -> tuple[str, int] | None:
@@ -102,13 +172,30 @@ def _without_a_match(doc: Mapping[str, Any]) -> set[str]:
     return set(doc.get("adiados") or ()) | set(doc.get("anulados_15_3") or ())
 
 
-def email_score(doc: Mapping[str, Any], name: str, club: str) -> int | None:
-    """His score in one round's email, or None when the round does not count
-    for him: he is not in it, or his club had no match worth reading."""
+def played_anyway(doc: Mapping[str, Any]) -> set[str]:
+    """The keys the round file says took the field and netted -1."""
+    return set(doc.get("jogaram") or ())
+
+
+def email_reading(
+    doc: Mapping[str, Any], name: str, club: str
+) -> tuple[int, bool] | None:
+    """His score in one round's email and whether he took the field, or None
+    when the round does not count for him: he is not in it, or his club had no
+    match worth reading. A -1 is an absence unless `jogaram` names him."""
     found = _entry(doc, name, club)
     if found is None or found[0] in _without_a_match(doc):
         return None
-    return found[1]
+    where, score = found
+    took_part = score != UNUSED_PENALTY or score_key(name, where) in played_anyway(doc)
+    return score, took_part
+
+
+def email_score(doc: Mapping[str, Any], name: str, club: str) -> int | None:
+    """His score in one round's email, or None when the round does not count
+    for him: he is not in it, or his club had no match worth reading."""
+    reading = email_reading(doc, name, club)
+    return None if reading is None else reading[0]
 
 
 def season_records(
@@ -127,12 +214,13 @@ def season_records(
         played = available = points = 0
         took_part: dict[int, bool] = {}
         for number, doc in sorted(rounds.items()):
-            score = email_score(doc, player.name, player.club)
-            if score is None:
+            reading = email_reading(doc, player.name, player.club)
+            if reading is None:
                 continue
+            score, on_the_field = reading
             available += 1
-            took_part[number] = score != UNUSED_PENALTY
-            if score == UNUSED_PENALTY:
+            took_part[number] = on_the_field
+            if not on_the_field:
                 continue
             played += 1
             points += score
@@ -144,6 +232,102 @@ def season_records(
                 "rounds": took_part,
             }
     return out
+
+
+#: Goals a defender's club must let in before his -1 can be a match. A
+#: defender who plays nets -1 on a mark of 2 behind three conceded, or a 3
+#: behind four. Of the 154 defender appearances ending on -1 in the two rebuilt
+#: seasons, 150 came behind three or more (scripts/measure_played_minus_one.py).
+DEFENDER_MINUS_ONE_CONCEDED = 3
+
+
+class ToCheck(NamedTuple):
+    """The -1s of one round that may be a man who played, for the press to settle."""
+
+    round_number: int
+    #: Club, as the email names it, to its listed keepers. Every one of them
+    #: reads -1 in a match the club played, and a match has a keeper.
+    keepers: dict[str, list[str]]
+    #: (name, club, goals the club let in) for a squad defender reading -1.
+    defenders: list[tuple[str, str, int]]
+
+
+def minus_ones_to_check(
+    market: Mapping[str, Any],
+    rounds: Mapping[int, Mapping[str, Any]],
+    round_number: int,
+    *,
+    squad: Iterable[Any] = (),
+    conceded: Mapping[str, int] | None = None,
+) -> ToCheck:
+    """Where a -1 in `round_number` may be a match, so `jogaram` can say so.
+
+    It points and never decides. Two cases, and they are not equally sure:
+
+      * KEEPERS, every club. When all of a club's keepers on the list read -1
+        in a match the club played, one of them was in goal: that is proof,
+        not a guess. In rounds 6-13 it fired 15 times, every one of them
+        behind exactly two conceded, which is how a keeper nets -1 on a 3. A
+        club none of whose listed keepers has ever taken the field is left
+        out: its man in goal is not on the market, and the line would repeat
+        every week with nothing anyone could write. On September's market,
+        Académico Viseu's three listed keepers had never played, and it named
+        them every round.
+      * DEFENDERS, the squad's only. A -1 behind a defence that let in
+        `DEFENDER_MINUS_ONE_CONCEDED` or more is only possible: 31-39% of such
+        readings were a match in the rebuilt seasons, and the rest a man who
+        did not play. Hunted across the market that is noise; in the 23 it is a man
+        the eleven and the transfer are about to be priced on. Without
+        `conceded` this half is skipped.
+
+    A -1 already in `jogaram` is settled and never named again. Midfielders
+    and forwards are not looked at: their -1 on the pitch takes a red card.
+    """
+    doc = rounds[round_number]
+    without = _without_a_match(doc)
+    named = played_anyway(doc)
+
+    keepers_on_list = [p for p in market.values() if p.position is Position.GK]
+    plays_in_goal: set[str] = set()
+    for player in keepers_on_list:
+        for other in rounds.values():
+            found = _entry(other, player.name, player.club)
+            if found is None or found[0] in _without_a_match(other):
+                continue
+            where, score = found
+            if score != UNUSED_PENALTY or score_key(player.name, where) in played_anyway(other):
+                plays_in_goal.add(where)
+
+    by_club: dict[str, list[tuple[str, int]]] = {}
+    for player in keepers_on_list:
+        found = _entry(doc, player.name, player.club)
+        if found is None or found[0] in without:
+            continue
+        where, score = found
+        by_club.setdefault(where, []).append((player.name, score))
+    keepers = {
+        club: sorted(name for name, _ in listed)
+        for club, listed in sorted(by_club.items())
+        if club in plays_in_goal
+        and all(score == UNUSED_PENALTY for _, score in listed)
+        and not any(score_key(name, club) in named for name, _ in listed)
+    }
+
+    defenders: list[tuple[str, str, int]] = []
+    if conceded is not None:
+        for player in squad:
+            if player.position is not Position.DEF:
+                continue
+            found = _entry(doc, player.name, player.club)
+            if found is None or found[0] in without:
+                continue
+            where, score = found
+            if score != UNUSED_PENALTY or score_key(player.name, where) in named:
+                continue
+            let_in = conceded.get(where)
+            if let_in is not None and let_in >= DEFENDER_MINUS_ONE_CONCEDED:
+                defenders.append((player.name, where, let_in))
+    return ToCheck(round_number, keepers, defenders)
 
 
 def consistency_problems(
