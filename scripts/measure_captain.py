@@ -340,10 +340,14 @@ def resampled_mean(grid: Sequence[Sequence[float]], draw: tuple[Counter, Counter
 
 
 def interval(means: Sequence[float]) -> tuple[float, float]:
-    """The central LEVEL of the resampled means."""
+    """The central LEVEL of the resampled means, as many draws left out each side.
+
+    Rounded, not truncated: (1 - 0.9) / 2 is 0.0499... in floating point, and
+    truncating it left 99 draws below the interval and 100 above.
+    """
     ordered = sorted(means)
-    tail = (1 - LEVEL) / 2
-    return ordered[int(tail * len(ordered))], ordered[int((1 - tail) * len(ordered)) - 1]
+    tail = round((1 - LEVEL) / 2 * len(ordered))
+    return ordered[tail], ordered[len(ordered) - 1 - tail]
 
 
 def live_rounds(ledger: Mapping[str, Any]) -> list[dict[str, Any]]:
