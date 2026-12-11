@@ -91,6 +91,11 @@ def test_an_interval_with_nothing_to_resample_is_the_value_itself(captain):
     assert captain.interval(means) == pytest.approx((1.5, 1.5))
 
 
+def test_the_interval_leaves_out_as_many_draws_on_each_side(captain):
+    # 2000 draws at 90%: 100 below the interval and 100 above, not 99 and 100.
+    assert captain.interval([float(n) for n in range(2000)]) == (100.0, 1899.0)
+
+
 def test_resampling_keeps_the_multiplicities(captain):
     # Squad 0 drawn twice, squad 1 once; matchday 1 drawn three times.
     grid = [[0.0, 2.0], [4.0, 8.0]]
