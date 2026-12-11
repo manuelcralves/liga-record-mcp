@@ -59,6 +59,25 @@
    }
   },
   "13": {
+   "captain": "Luis Suárez",
+   "coach": "Paulo Fonseca",
+   "field_size": 40765,
+   "followed": true,
+   "holiday": false,
+   "note": "Folha aconselhada, entregue a 03/12 antes do boletim; a troca Fukui -> Zé Carlos Ferreira feita a 04/12 depois do boletim das 23h, que não tinha ninguém do onze nem do banco. O Pavlidis fez 21 sem a braçadeira; o Suárez, capitão, fez 3 — a braçadeira no Pavlidis teria dado 70 em vez de 52. O Diogo Costa jogou e fez -1, sem substituição automática: os 52 do site são o onze entregue, mais os 6 do Paulo Fonseca. Fukui e Zé Carlos Ferreira fizeram 3 cada.",
+   "our_points": 52,
+   "our_rank": 24094,
+   "recorded_at": "2026-12-11T12:04:15.576834+00:00",
+   "suggested": {
+    "in": "Zé Carlos Ferreira",
+    "out": "Fukui"
+   },
+   "transfer": {
+    "in": "Zé Carlos Ferreira",
+    "out": "Fukui"
+   }
+  },
+  "14": {
    "captain": null,
    "coach": null,
    "field_size": null,
@@ -67,11 +86,11 @@
    "note": "",
    "our_points": null,
    "our_rank": null,
-   "recorded_at": "2026-12-04T12:52:16.621342+00:00",
+   "recorded_at": "2026-12-11T12:12:10.647175+00:00",
    "suggested": null,
    "transfer": {
-    "in": "Zé Carlos Ferreira",
-    "out": "Fukui"
+    "in": "Rodrigo Pinheiro",
+    "out": "André Geraldes"
    }
   },
   "6": {

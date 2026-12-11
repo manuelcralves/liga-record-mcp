@@ -27,17 +27,17 @@ team:
   bonus: 0
   penalties: 0
 
-# Passou a 13 a 01/12/2026, no mesmo dia em que a jornada 12 foi fechada pelo
-# email (69 pontos) e liquidada no ledger. A 12 tinha chegado a 22/11, treze
-# dias depois do fecho da 11, e as paginas mostraram a jornada 11 esse tempo
+# Passou a 14 a 11/12/2026, o dia do fecho da 14, quando a jornada 13 foi
+# fechada pelo email de 08/12 (52 pontos) e liquidada no ledger. A 13 ficou tres
+# dias por fechar depois do email, e as paginas mostraram a jornada 13 esse tempo
 # todo. O trabalho agendado regista a jornada que este campo
 # indicar, e so este campo: o record_projection tira a ronda daqui, nao do site.
 # ENQUANTO ISTO DISSER UMA JORNADA VELHA, TUDO MENTE EM SILENCIO. A 06/11 a
 # pagina foi reconstruida com o boletim novo ja em data/boletim/ e continuou a
 # escalar o Elimbi, lesionado, porque isto dizia 10 e o load_bulletin da ronda
-# 10 encontra o boletim de 29/10, que nao o trazia. A folha abaixo ja e a da
-# jornada 13, entregue a 03/12.
-round: 13
+# 10 encontra o boletim de 29/10, que nao o trazia. A folha abaixo e ainda a da
+# jornada 13 e repete-se sozinha pelo 6.14 ate ser mudada.
+round: 14
 
 players:
   # --- Guarda-redes (3) ---
@@ -132,14 +132,14 @@ players:
     points_total: 12
     points_round: 4
 
-  - id: "26027"
-    name: André Geraldes
+  - id: "42927"
+    name: Rodrigo Pinheiro
     position: DEF
-    club: Casa Pia
-    value: 500000
-    initial_value: 500000
-    points_total: -2
-    points_round: 1
+    club: Famalicão
+    value: 550000
+    initial_value: 750000
+    points_total: 8
+    points_round: 4
 
   # --- Médios (8) ---
   - id: "43354"
@@ -283,35 +283,37 @@ players:
 #
 # O TERCEIRO DO BANCO CONTINUA A NAO COBRIR NADA: os tres medios suplentes
 # (Filipe Soares, Liziero, Xeka) estao todos no boletim outra vez.
-# A FOLHA DA JORNADA 13, como o Manuel a entregou a 03/12 e lida de volta da
-# pagina da equipa nessa noite, na vespera do fecho (sexta 04/12, 20:00): 3-4-3,
-# a folha que o modelo aconselhou a 01/12. O banco tem um suplente por posicao,
-# por isso a ordem nao conta (§10.3(i) so a usa entre suplentes da mesma posicao).
+# A FOLHA DA JORNADA 14, como o Manuel a entregou a 11/12, o dia do fecho (20:00),
+# e lida de volta da pagina da equipa: 3-4-3, a folha que o modelo aconselhou com
+# o boletim das 23h de 10/12, MENOS A BRACADEIRA. O modelo pos-na no Bednarek
+# (4.84, contra 4.80 do Suarez e 4.67 do Pavlidis, um empate); o Manuel pos-na no
+# Pavlidis, depois dos 21 dele sem ela na jornada 13. O Finn van Breemen,
+# lesionado, saiu do onze. O banco tem um suplente por posicao, por isso a ordem
+# nao conta (§10.3(i) so a usa entre suplentes da mesma posicao).
 #
-# TRANSFERENCIA DA JORNADA 13, a 04/12, depois do boletim das 23h de 03/12 (que
-# nao tinha ninguem do onze nem do banco): saiu o Fukui (Arouca, 0,75M), entrou
-# o Ze Carlos Ferreira (Gil Vicente, 0,55M), cerca de +1 ate ao fim da epoca, a
-# troca que o modelo aconselhava. Ficou com o lugar do Fukui no onze, que e onde
-# o modelo o poe: 2,83 nesta jornada contra 2,55 do Fukui e 2,54 do Van Ee.
-# Lida de volta da pagina da equipa: plantel a 38,15M, saldo 1,85M.
+# TRANSFERENCIA DA JORNADA 14, a 11/12, depois do boletim: saiu o Andre Geraldes
+# (Casa Pia, 0,50M, reserva), entrou o Rodrigo Pinheiro (Famalicao, 0,55M), cerca
+# de +4 ate ao fim da epoca, a troca que o modelo aconselhava. Vai para o onze no
+# lugar do Finn van Breemen: 2,66 nesta jornada contra 1,73 do Weverson.
+# Lida de volta da pagina da equipa: plantel a 38,20M, saldo 1,80M.
 selection:
   starters:
     - "38800"    # Diogo Costa        GR   FC Porto
     - "43299"    # Bednarek           DEF  FC Porto
     - "41670"    # Zaidu              DEF  FC Porto
-    - "43510"    # Finn van Breemen   DEF  Famalicão
-    - "42937"    # Santi García       MED  Gil Vicente
+    - "42927"    # Rodrigo Pinheiro   DEF  Famalicão
     - "43354"    # Pablo Rosario      MED  FC Porto
     - "33728"    # Samu               MED  V. Guimarães
-    - "42504"    # Zé Carlos Ferreira MED  Gil Vicente
+    - "43369"    # Espen Van Ee       MED  Arouca
+    - "42937"    # Santi García       MED  Gil Vicente
     - "43298"    # Luis Suárez        AVA  Sporting
     - "42896"    # Pavlidis           AVA  Benfica
-    - "42749"    # Óscar Aranda       AVA  Famalicão
+    - "26072"    # Gonçalo Paciência  AVA  Santa Clara
   bench:
     - "43029"    # Carevic            GR   Famalicão
-    - "43426"    # Javi Sánchez       DEF  Arouca
-    - "43369"    # Espen Van Ee       MED  Arouca
-    - "26072"    # Gonçalo Paciência  AVA  Santa Clara
-  captain: "43298"    # Luis Suárez
-  coach: "206"        # Paulo Fonseca, Sporting — o primeiro da lista do modelo
-                      # nesta jornada (em casa com o Maritimo, 5.51).
+    - "42544"    # Weverson           DEF  Gil Vicente
+    - "42504"    # Zé Carlos Ferreira MED  Gil Vicente
+    - "42749"    # Óscar Aranda       AVA  Famalicão
+  captain: "42896"    # Pavlidis — escolha do Manuel; o modelo dizia Bednarek
+  coach: "890"        # Farioli, FC Porto — o primeiro da lista do modelo
+                      # nesta jornada (em casa com o E. Amadora, 5.28).

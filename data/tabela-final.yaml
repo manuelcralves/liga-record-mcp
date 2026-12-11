@@ -80,6 +80,14 @@ chips:
       01/12 e 03/12, antes do fecho da jornada 13, e lido de volta no editor do
       zerozero a 03/12, que rotula esta janela como «Jornada 12» e diz «Já
       utilizaste o chip desta jornada».
+  - jornada: 14
+    clube: Estoril
+    para: 18
+    nota: >-
+      desceu 2 (do 16.º), o chip semanal — +8,2 esperados na página de 11/12,
+      com o Estoril em 18.º na classificação real. Jogado pelo Manuel a 11/12,
+      antes do fecho da jornada 14, e lido de volta no editor do zerozero, que
+      rotula esta janela como «Jornada 13».
 # Exemplo, depois de entregar:
 #
 # entrada:
